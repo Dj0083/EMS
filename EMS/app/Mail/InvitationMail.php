@@ -3,44 +3,45 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
+use InvalidArgumentException;
 
 class InvitationMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $data;
+    public array $data;
 
-    public function __construct($request)
+    public function __construct(array $data)
     {
-        $this->data = $request;
-    }
-
-    public function build()
-    {
-        return $this->from($this->data->sender_email)
-            ->subject($this->data->subject)
-            ->view('emails.invitation')
-            ->with([
-                'data' => $this->data
-            ]);
+        $this->data = $data;
     }
 
     public function envelope(): Envelope
     {
+        $fromAddress = config('mail.from.address');
+        $fromName = config('mail.from.name');
+
+        if (! is_string($fromAddress) || trim($fromAddress) === '') {
+            throw new InvalidArgumentException('Set MAIL_FROM_ADDRESS to your configured mail account.');
+        }
+
         return new Envelope(
-            subject: 'Welcome Mail',
+            from: new Address($fromAddress, $fromName),
+            replyTo: [new Address($this->data['sender_email'])],
+            subject: $this->data['subject'],
         );
     }
 
     public function content(): Content
     {
         return new Content(
-            view: 'reports.invitations',
+            view: 'emails.invitation',
+            with: ['data' => $this->data],
         );
     }
 }

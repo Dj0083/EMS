@@ -120,11 +120,11 @@ class TaskController extends Controller
             $output .= '<table class="table align-middle text-center" >
             <thead>
             <tr class="border-dark ">
-                <th class="align-middle" >#</th>
+                <th class="align-middle text-center" style="width: 70px;">#</th>
                 <th class="align-middle" >Tasks</th>
-                <th class="align-middle" >Manage Tasks</th>
-                <th class="align-middle" >Attachments</th>
-                <th class="align-middle" >Manage Attachments</th>
+                <th class="align-middle text-center" style="width: 190px;">Manage Tasks</th>
+                <th class="align-middle" style="width: 240px;">Attachments</th>
+                <th class="align-middle text-center" style="width: 150px;">Manage Attachments</th>
             </tr>
             </thead>
             <tbody>';
@@ -137,9 +137,11 @@ class TaskController extends Controller
                         <td>' . ++$key . '</td>
                         <td>' . $task->task_name . '</td>
                         <td>
-                            <button id="' . $task->id . '" class="btn btn-primary btn-sm mx-1 my-1 editTask" data-bs-toggle="modal" title="edit tasks"><i class="bx bx-edit" style="font-size: 20px"></i></button>
-                            <button id="' . $task->id . '" class="btn btn-success btn-sm mx-1 my-1 addAttach"  title="add attachment"><i class="bx bxs-file-plus" style="font-size: 20px"></i></button>
-                            <button id="' . $task->id . '" class="btn btn-danger btn-sm mx-1 my-1 delTask"  title="delete task"><i class="bx bxs-trash" style="font-size: 20px"></i></button>
+                            <div class="task-actions">
+                            <button id="' . $task->id . '" class="btn btn-primary btn-sm editTask" data-bs-toggle="modal" title="Edit task" aria-label="Edit task"><i class="bx bx-edit"></i></button>
+                            <button id="' . $task->id . '" class="btn btn-success btn-sm addAttach" title="Add attachment" aria-label="Add attachment"><i class="bx bxs-file-plus"></i></button>
+                            <button id="' . $task->id . '" class="btn btn-danger btn-sm delTask" title="Delete task" aria-label="Delete task"><i class="bx bxs-trash"></i></button>
+                            </div>
                         </td>
                         <td></td>
                         <td></td>
@@ -151,9 +153,11 @@ class TaskController extends Controller
                         <td rowspan="' . ($attchCount + 1) . '">' . ++$key . '</td>
                         <td rowspan="' . ($attchCount + 1) . '">' . $task->task_name . '</td>
                         <td rowspan="' . ($attchCount + 1) . '" >
-                            <button id="' . $task->id . '" class="btn btn-primary btn-sm mx-1 my-1 editTask" data-bs-toggle="modal" title="edit tasks"><i class="bx bx-edit" style="font-size: 20px"></i></button>
-                            <button id="' . $task->id . '" class="btn btn-success btn-sm mx-1 my-1 addAttach"  title="add attachment"><i class="bx bxs-file-plus" style="font-size: 20px"></i></button>
-                            <button id="' . $task->id . '" class="btn btn-danger btn-sm mx-1 my-1 delTask"  title="delete task"><i class="bx bxs-trash" style="font-size: 20px"></i></button>
+                            <div class="task-actions">
+                            <button id="' . $task->id . '" class="btn btn-primary btn-sm editTask" data-bs-toggle="modal" title="Edit task" aria-label="Edit task"><i class="bx bx-edit"></i></button>
+                            <button id="' . $task->id . '" class="btn btn-success btn-sm addAttach" title="Add attachment" aria-label="Add attachment"><i class="bx bxs-file-plus"></i></button>
+                            <button id="' . $task->id . '" class="btn btn-danger btn-sm delTask" title="Delete task" aria-label="Delete task"><i class="bx bxs-trash"></i></button>
+                            </div>
                         </td>
                     </tr>';
 
@@ -172,15 +176,19 @@ class TaskController extends Controller
                     <tr class=" ' . $border_bottom . ' ">
                         <td style="' . $backgroundColor . '">' . $attachment->attachment . '</td>
                         <td style="' . $backgroundColor . '">
+                             <div class="attachment-actions">
                            <a href="' . $viewUrl . '" target="_blank"
-                                class="btn btn-info btn-sm mx-1">
+                                 class="btn btn-info btn-sm view-attachment">
                                 <i class="bx bx-show"></i> View File
                             </a>
                             <button type="button"
                                 data-id="' . $attachment->id . '"
-                                class="btn btn-danger btn-sm mx-1 delAttach">
+                                 class="btn btn-danger btn-sm delAttach"
+                                 title="Delete attachment"
+                                 aria-label="Delete attachment">
                                 <i class="bx bxs-trash"></i>
                             </button>
+                             </div>
 
                         </td>
                         

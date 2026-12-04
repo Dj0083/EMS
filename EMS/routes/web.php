@@ -309,11 +309,11 @@ Route::post('/upload', function (Request $request) {
 Route::prefix('admin')->group(function () {
     Route::get('/invitations', [InvitationController::class, 'invitation'])
         ->name('admin.invitations');
+    Route::post('/invitations/send', [InvitationController::class, 'sendEmail'])
+        ->name('admin.invitations.send');
 });
 
 Route::get('/admin/invitations', [InvitationController::class, 'invitation'])->name('admin.invitations');
-Route::post('/reports/send', [InvitationController::class, 'sendEmail'])->name('send.email');
-
 
 Route::get('send-mail', [EmailsController::class, 'welcomeEmail']);
 

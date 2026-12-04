@@ -20,5 +20,63 @@ body {
 }
 
 .table{
-    font-size: large;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 15px;
+}
+
+#tasks .table {
+    margin-bottom: 0;
+}
+
+#tasks .table th,
+#tasks .table td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+#tasks .table th:nth-child(2),
+#tasks .table td:nth-child(2) {
+    text-align: left;
+}
+
+#tasks .task-actions,
+#tasks .attachment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+#tasks .task-actions .btn,
+#tasks .attachment-actions .btn {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+    padding: 0;
+}
+
+#tasks .task-actions .bx,
+#tasks .attachment-actions .bx {
+    font-size: 18px;
+}
+
+#tasks .attachment-actions .view-attachment {
+    width: auto;
+    min-width: 92px;
+    padding: 0 10px;
+}
+
+@media (max-width: 991.98px) {
+    #tasks {
+        overflow-x: auto;
+    }
+
+    #tasks .table {
+        min-width: 760px;
+    }
 }

@@ -1,8 +1,6 @@
- <!-- Footer -->
- <footer class="page-footer font-small  footer-custom fixed-bottom" style="background: #1c324b">
-     <div class="footer-copyright text-center py-2" style="color: #fff; font-weight:200">
-         © {{ now()->year }} Copyright: <a href="http://www.accimt.ac.lk/" style="color:#fff; text-decoration:none;"> Arthur C Clarke Institute for Modern Technologies</a>
-     </div>
-
- </footer>
- <!-- Footer -->
+<footer class="page-footer footer-custom">
+    <div class="footer-copyright text-center">
+        © {{ now()->year }}
+        <a href="http://www.accimt.ac.lk/">Arthur C Clarke Institute for Modern Technologies</a>
+    </div>
+</footer>
