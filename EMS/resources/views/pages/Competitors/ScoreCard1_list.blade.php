@@ -2,135 +2,320 @@
 
 @push('css')
 <style>
-    /* Card Styles (same as before) */
-    .winner-card {
-        width: 300px;
-        height: 150px;
-        font-size: 16px;
-        padding: 10px 15px;
-        border-radius: 12px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    .scorecard-page {
+        --score-ink: #12355b;
+        --score-accent: #176b87;
+        --score-border: #d8e6ef;
+        --score-soft: #eef5f9;
+        max-width: 1380px;
+        padding: 28px 24px 56px;
+        background: linear-gradient(180deg, rgba(225, 239, 247, .7), rgba(244, 247, 250, 0) 440px);
+    }
+
+    .scorecard-back {
+        border-color: #176b87;
         color: #fff;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: #176b87;
+    }
+
+    .scorecard-back:hover {
+        border-color: #12355b;
+        color: #fff;
+        background: #12355b;
+    }
+
+    .scorecard-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .scorecard-year {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #66788a;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .scorecard-year select {
+        width: 140px;
+        min-height: 42px;
+        border-color: var(--score-border);
+        background-color: #fff;
+    }
+
+    .scorecard-year select:focus {
+        border-color: #77b3c5;
+        box-shadow: 0 0 0 .22rem rgba(23, 107, 135, .14);
+    }
+
+    .scorecard-heading {
+        margin: 0 auto 34px;
+        text-align: center;
+    }
+
+    .scorecard-heading .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        color: var(--score-accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .scorecard-heading h1 {
+        margin: 0;
+        color: var(--score-ink);
+        font-size: clamp(26px, 3.2vw, 40px);
+        font-weight: 700;
+        letter-spacing: -.04em;
+    }
+
+    .scorecard-heading h2 {
+        margin: 8px 0 0;
+        color: #66788a;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .podium-row {
+        row-gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .winner-card {
         position: relative;
+        width: 100%;
+        min-height: 186px;
+        height: 100%;
+        padding: 22px;
+        overflow: hidden;
+        border: 1px solid transparent;
+        border-radius: 16px;
+        box-shadow: 0 10px 26px rgba(22, 52, 75, .08);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .winner-card::after {
+        position: absolute;
+        right: -24px;
+        bottom: -44px;
+        width: 130px;
+        height: 130px;
+        border: 20px solid rgba(255, 255, 255, .18);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+    }
+
+    .winner-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 34px rgba(22, 52, 75, .14);
+    }
+
+    .first-place {
+        color: #fff;
+        border-color: rgba(37, 99, 235, .35);
+        background: linear-gradient(135deg, #12355b, #2563eb);
+    }
+
+    .second-place {
+        color: #fff;
+        border-color: rgba(20, 184, 166, .35);
+        background: linear-gradient(135deg, #0f766e, #14b8a6);
+    }
+
+    .third-place {
+        color: #fff;
+        border-color: rgba(56, 189, 248, .4);
+        background: linear-gradient(135deg, #0e7490, #38bdf8);
     }
 
     .position-top-right {
         position: absolute;
-        top: 10px;
-        right: 15px;
-        font-size: 32px;
-        font-weight: bold;
-        color: #000;
+        top: 18px;
+        right: 18px;
+        z-index: 1;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border-radius: 50%;
+        color: #12355b;
+        background: rgba(255, 255, 255, .72);
+        font-size: 14px;
+        font-weight: 800;
     }
 
     .card-content {
+        position: relative;
+        z-index: 1;
         text-align: left;
-        margin-top: 10px;
     }
 
-    .card-content h5,
+    .card-content h5 {
+        margin: 0 0 2px;
+        color: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        opacity: .7;
+    }
+
     .card-content p {
-        margin: 3px 0;
-        font-size: 1rem;
+        margin: 4px 0 0;
+        font-size: 14px;
     }
 
-    .first-place .position-top-right {
-        color: #ffed8a;
-    }
-
-    .second-place .position-top-right {
-        color: #7b7b7b;
-    }
-
-    .third-place .position-top-right {
-        color: #ffa74f;
-    }
-
-    .first-place {
-        background-color: #ffc107;
-        color: #212529;
-    }
-
-    .second-place {
-        background-color: #b2b2b2;
-        color: #212529;
-        border: 1px solid #dee2e6;
-    }
-
-    .third-place {
-        background-color: #b45f06;
-        color: #fff;
-    }
-
-    .winner-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    .card-content p:first-of-type {
+        margin-bottom: 14px;
+        font-size: 18px;
+        font-weight: 700;
     }
 
     .best-shooter-card {
-        background-color: #2196f3;
+        margin-bottom: 22px;
+        padding: 20px 24px;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 16px;
         color: #fff;
-        padding: 15px 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        margin-bottom: 20px;
+        background: linear-gradient(115deg, #12355b, #176b87);
+        box-shadow: 0 12px 28px rgba(18, 53, 91, .18);
     }
 
-    .best-shooter-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .top-row {
+    .best-shooter-card .row {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 14px 28px;
+        margin: 0;
     }
 
-    .year-filter select {
-        width: 120px;
+    .best-shooter-card .row > div {
+        width: auto;
+        padding: 0;
     }
 
-    .best-shooter-card .row>div {
-        margin-right: 25px;
-        /* adjust spacing */
+    .best-shooter-card h5 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
     }
 
-    .best-shooter-card .row>div:last-child {
-        margin-right: 0;
-        /* remove extra space at the end */
+    .best-shooter-card strong {
+        color: rgba(255, 255, 255, .72);
+        font-size: 12px;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .best-shooter-card .row > div:not(:first-child) {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .participants-table-card {
+        overflow: hidden;
+        border: 1px solid var(--score-border);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(31, 63, 87, .07);
+    }
+
+    #participantsTable {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    #participantsTable thead th {
+        padding: 14px 12px;
+        color: #35566d;
+        background: var(--score-soft);
+        white-space: nowrap;
+    }
+
+    #participantsTable tbody td {
+        padding: 13px 12px;
+    }
+
+    #participantsTable tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    #participantsTable tbody tr:hover {
+        background: #f3f8fb;
+    }
+
+    #participantsTable .empty-state {
+        padding: 48px 16px;
+        color: #66788a;
+        text-align: center;
+    }
+
+    #participantsTable .empty-state i {
+        display: block;
+        margin-bottom: 8px;
+        color: #8ca3b4;
+        font-size: 28px;
+    }
+
+    @media (max-width: 767.98px) {
+        .scorecard-page {
+            padding: 20px 14px 40px;
+        }
+
+        .scorecard-toolbar {
+            margin-bottom: 24px;
+        }
+
+        .scorecard-heading {
+            margin-bottom: 26px;
+        }
+
+        .winner-card {
+            min-height: 166px;
+        }
+
+        .best-shooter-card {
+            padding: 18px;
+        }
     }
 </style>
 @endpush
 
 @section('content')
-<div class="container my-4">
+<div class="container scorecard-page">
 
-    <!-- Top Row: Back + Year Filter -->
-    <div class="top-row px-3">
-        <div>
-            <a href="{{ route('student.index') }}" class="btn btn-secondary"><i class='bx bx-arrow-back'></i> Back</a>
-        </div>
-        <div class="year-filter">
-            <select id="yearFilter" class="form-select form-select-sm">
+    <div class="scorecard-toolbar">
+        <a href="{{ route('student.index') }}" class="btn scorecard-back">
+            <i class='bx bx-arrow-back' aria-hidden="true"></i> Back
+        </a>
+        <label class="scorecard-year" for="yearFilter">
+            <span>Competition year</span>
+            <select id="yearFilter" class="form-select">
                 <option value="">Year</option>
                 @for ($y = 2025; $y <= date('Y') + 5; $y++)
                     <option value="{{ $y }}" {{ $y == $defaultYear ? 'selected' : '' }}>{{ $y }}</option>
                     @endfor
             </select>
-        </div>
+        </label>
     </div>
 
-    <!-- Header -->
-    <div class="text-center mb-4" style="font-family:'Times New Roman', Times, serif;">
-        <h1 style="font-size:36px; color:#000279; font-weight:bold;">National Water Rocket Competition</h1>
-        <h2 style="font-size:30px; color:#000279; font-weight:bold;">Score Card</h2>
+    <div class="scorecard-heading">
+        <div class="eyebrow"><i class="bx bx-trophy" aria-hidden="true"></i> Competition results</div>
+        <h1>National Water Rocket Competition</h1>
+        <h2>Score Card</h2>
     </div>
 
-    <!-- Winner Cards -->
-    <div class="row text-center mb-4">
+    <div class="row podium-row">
         <div class="col-md-4 mb-3">
             <div class="winner-card first-place" id="firstPlaceCard">
                 <div class="position-top-right">1st</div>
@@ -166,32 +351,25 @@
         </div>
     </div>
 
-    <!-- Best Shooter -->
-    <!-- Best Shooter -->
     <div class="best-shooter-card" id="bestShooterCard">
-        <div class="row text-center text-md-start align-items-center d-flex flex-wrap gap-4">
-            <div class="col-md-auto">
-                <h5 class="fw-bold">Best Shooter</h5>
-            </div>
-            <div class="col-md-auto"><strong>Name:</strong> {{ $bestShooter->Name ?? '---' }}</div>
-            <div class="col-md-auto"><strong>Atm 1:</strong> {{ isset($bestShooter->Attempt_1) ? number_format($bestShooter->Attempt_1, 3) : '---' }}</div>
-            <div class="col-md-auto"><strong>Atm 2:</strong> {{ isset($bestShooter->Attempt_2) ? number_format($bestShooter->Attempt_2, 3) : '---' }}</div>
-            <div class="col-md-auto"><strong>Avg:</strong> {{ isset($bestShooter->average) ? number_format($bestShooter->average, 3) : '---' }}</div>
+        <div class="row">
+            <div><h5><i class="bx bx-medal me-2" aria-hidden="true"></i>Best Shooter</h5></div>
+            <div><strong>Name</strong><br>{{ $bestShooter->Name ?? '---' }}</div>
+            <div><strong>Attempt 1</strong><br>{{ isset($bestShooter->Attempt_1) ? number_format($bestShooter->Attempt_1, 3) : '---' }}</div>
+            <div><strong>Attempt 2</strong><br>{{ isset($bestShooter->Attempt_2) ? number_format($bestShooter->Attempt_2, 3) : '---' }}</div>
+            <div><strong>Average</strong><br>{{ isset($bestShooter->average) ? number_format($bestShooter->average, 3) : '---' }}</div>
         </div>
     </div>
 
 
-
-
-    <!-- Participants Table -->
-    <div class="table-responsive">
+    <div class="table-responsive participants-table-card">
         <table class="table table-bordered text-center" id="participantsTable">
-            <thead class="table-secondary">
+            <thead>
                 <tr>
                     <th>Name</th>
-                    <th>Atm 1(m)</th>
-                    <th>Atm 2(m)</th>
-                    <th>Avg(m)</th>
+                    <th>Attempt 1 (m)</th>
+                    <th>Attempt 2 (m)</th>
+                    <th>Average (m)</th>
                     <th>Place</th>
                     <th>Prize</th>
                     <th>Year</th>
@@ -199,7 +377,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($participants as $p)
+                @forelse($participants as $p)
                 <tr>
                     <td>{{ $p->Name }}</td>
                     <td>{{ $p->Attempt_1 }}</td>
@@ -210,7 +388,14 @@
                     <td>{{ $p->Year }}</td>
                     <td>{{ $p->certificate_status ?? '---' }}</td>
                 </tr>
-                @endforeach
+                @empty
+                <tr>
+                    <td class="empty-state" colspan="8">
+                        <i class="bx bx-trophy" aria-hidden="true"></i>
+                        No participants found for this year.
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
@@ -228,45 +413,44 @@
 
         function updateWinnerCards(data) {
             $('#firstPlaceCard').html(`
-            <div class="position-top-right">1st</div>
-            <div class="card-content">
-                <h5 class="fw-bold">Name:</h5>
-                <p>${data.firstPlace?.Name ?? '---'}</p>
-                <p><strong>Avg:</strong> ${formatNumber(data.firstPlace?.average)}</p>
-                <p><strong>Prize Amount:</strong> ${data.firstPlace?.prize ?? '---'}</p>
-            </div>
-        `);
+                <div class="position-top-right">1st</div>
+                <div class="card-content">
+                    <h5>Name</h5>
+                    <p>${data.firstPlace?.Name ?? '---'}</p>
+                    <p><strong>Average:</strong> ${formatNumber(data.firstPlace?.average)}</p>
+                    <p><strong>Prize:</strong> ${data.firstPlace?.prize ?? '---'}</p>
+                </div>
+            `);
             $('#secondPlaceCard').html(`
-            <div class="position-top-right">2nd</div>
-            <div class="card-content">
-                <h5 class="fw-bold">Name:</h5>
-                <p>${data.secondPlace?.Name ?? '---'}</p>
-                <p><strong>Avg:</strong> ${formatNumber(data.secondPlace?.average)}</p>
-                <p><strong>Prize Amount:</strong> ${data.secondPlace?.prize ?? '---'}</p>
-            </div>
-        `);
+                <div class="position-top-right">2nd</div>
+                <div class="card-content">
+                    <h5>Name</h5>
+                    <p>${data.secondPlace?.Name ?? '---'}</p>
+                    <p><strong>Average:</strong> ${formatNumber(data.secondPlace?.average)}</p>
+                    <p><strong>Prize:</strong> ${data.secondPlace?.prize ?? '---'}</p>
+                </div>
+            `);
             $('#thirdPlaceCard').html(`
-            <div class="position-top-right">3rd</div>
-            <div class="card-content">
-                <h5 class="fw-bold">Name:</h5>
-                <p>${data.thirdPlace?.Name ?? '---'}</p>
-                <p><strong>Avg:</strong> ${formatNumber(data.thirdPlace?.average)}</p>
-                <p><strong>Prize Amount:</strong> ${data.thirdPlace?.prize ?? '---'}</p>
-            </div>
-        `);
+                <div class="position-top-right">3rd</div>
+                <div class="card-content">
+                    <h5>Name</h5>
+                    <p>${data.thirdPlace?.Name ?? '---'}</p>
+                    <p><strong>Average:</strong> ${formatNumber(data.thirdPlace?.average)}</p>
+                    <p><strong>Prize:</strong> ${data.thirdPlace?.prize ?? '---'}</p>
+                </div>
+            `);
         }
 
         function updateBestShooterCard(data) {
             $('#bestShooterCard').html(`
-        <div class="row text-center text-md-start">
-            <div class="col-md-3"><h5 class="fw-bold">Best Shooter</h5></div>
-            <div class="col-md-2"><strong>Name:</strong> ${data.bestShooter?.Name || '---'}</div>
-             <div class="col-md-2"><strong>Prize Amount:</strong> ${data.bestShooter?.prize ?? '---'}</div>
-            <div class="col-md-1"><strong>Attempt 1:</strong> ${formatNumber(data.bestShooter?.Attempt_1)}</div>
-            <div class="col-md-1"><strong>Attempt 2:</strong> ${formatNumber(data.bestShooter?.Attempt_2)}</div>
-            <div class="col-md-2"><strong>Avg:</strong> ${formatNumber(data.bestShooter?.average)}</div>
-        </div>
-    `);
+                <div class="row">
+                    <div><h5><i class="bx bx-medal me-2" aria-hidden="true"></i>Best Shooter</h5></div>
+                    <div><strong>Name</strong><br>${data.bestShooter?.Name || '---'}</div>
+                    <div><strong>Attempt 1</strong><br>${formatNumber(data.bestShooter?.Attempt_1)}</div>
+                    <div><strong>Attempt 2</strong><br>${formatNumber(data.bestShooter?.Attempt_2)}</div>
+                    <div><strong>Average</strong><br>${formatNumber(data.bestShooter?.average)}</div>
+                </div>
+            `);
         }
 
 

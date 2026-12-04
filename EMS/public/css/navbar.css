@@ -1,115 +1,99 @@
- .nav-link{
-    font-size: 14px;
-    color: #fff;
-    opacity: 0.85;
-    font-weight: 500;
-    margin-right: 0;
-    position: relative;
-    font-family: poppins;
-    display: inline-block;
-    
-}
+ .navbar {
+     position: sticky;
+     top: 0;
+     z-index: 1030;
+     min-height: 72px;
+     padding: 10px 24px;
+     background: linear-gradient(135deg, #12355b 0%, #1a5a72 100%) !important;
+     box-shadow: 0 6px 24px rgba(15, 42, 67, 0.16);
+ }
 
-/* Ensure navbar-nav uses flex row without stretching */
-.navbar-nav {
-    display: flex !important;
-    flex-direction: row;
-    align-items: center;
-}
+ .navbar-brand {
+     display: inline-flex;
+     align-items: center;
+     margin-right: 28px;
+ }
 
-/* Each nav-item does not grow or shrink */
-.navbar-nav .nav-item {
-    flex: 0 0 auto !important;  /* prevents stretching */
-}
+ .navbar-brand img {
+     width: 205px;
+     height: auto;
+ }
 
-/* Links inside dropdown should stay normal */
-.navbar-nav .dropdown-menu .dropdown-item {
-    white-space: nowrap; /* keep text in one line */
-}
+ .navbar-nav {
+     align-items: center;
+     gap: 2px;
+ }
 
-/* Dropdown toggle link */
-.navbar-nav .nav-item.dropdown > .nav-link {
-    display: inline-block;       /* Normal link behavior */
-    white-space: nowrap;
-}
+ .nav-item > .nav-link {
+     color: rgba(255, 255, 255, 0.84);
+     font-size: 14px;
+     font-weight: 600;
+     border-radius: 8px;
+     padding: 10px 11px !important;
+     transition: color .2s ease, background-color .2s ease;
+     white-space: nowrap;
+ }
 
-/* Dropdown items */
-.dropdown-menu .dropdown-item {
-    white-space: nowrap;         /* Prevent text wrapping */
-}
+ .nav-item > .nav-link:hover,
+ .nav-item > .nav-link.active {
+     color: #fff;
+     background: rgba(255, 255, 255, 0.12);
+ }
 
-.nav-item > .nav-link {
-    font-size: 14px;
-    color: #fff;
-    opacity: 0.85;
-    font-weight: 500;   /* Keep all normal links same weight */
-    margin-right: 15px;
-    position: relative;
-    font-family: poppins;
-    display: inline-block;
-}
+ .nav-item > .nav-link::after {
+     display: none;
+ }
 
-.navbar {
-    background-color: #3192a8 !important; /* Your custom color */
-}
+ .navbar .dropdown-menu {
+     min-width: 210px;
+     margin-top: 10px;
+     padding: 8px;
+     border: 1px solid #e6edf3;
+     border-radius: 12px;
+     background: #fff;
+     box-shadow: 0 16px 38px rgba(15, 42, 67, 0.16);
+ }
 
-.navbar .dropdown-menu {
-    background-color: #f8f9fa;  /* light gray */
-}
+ .navbar .dropdown-item {
+     border-radius: 8px;
+     padding: 9px 12px;
+     color: #354a60;
+     font-size: 14px;
+     white-space: nowrap;
+ }
 
-.navbar .dropdown-item:hover {
-    background-color: #bed4ff;
-    color: #150365 !important;
-}
+ .navbar .dropdown-item:hover,
+ .navbar .dropdown_active {
+     color: #13556f;
+     background: #eaf4f7;
+ }
 
-.active {
-    color:#1c324b !important;
-    font-weight: 700;  
-}
+ .navbar-toggler {
+     border: 1px solid rgba(255, 255, 255, 0.35);
+     filter: invert(1);
+ }
 
-.dropdown_active{
-    background: #bed4ff;   
-}
+ @media (max-width: 991.98px) {
+     .navbar {
+         padding: 10px 16px;
+     }
 
-.nav-link:hover::after{
-    opacity: 1;
-}
+     .navbar-brand img {
+         width: 175px;
+     }
 
-.profile{
-    color: #ffffff;
-}
+     .navbar-collapse {
+         margin-top: 12px;
+         padding: 10px;
+         border-radius: 12px;
+         background: rgba(9, 40, 67, 0.96);
+     }
 
-/* Base style for .nav-link::after (hidden initially) */
-.nav-item > .nav-link::after {
-    content: '';
-    opacity: 0; /* Initially hidden */
-    transition: all 0.3s;
-    height: 3px;
-    width: 100%;
-    background: #1c324b;
-    position: absolute;
-    bottom: 9px;
-    left: 0;
-}
+     .navbar-nav {
+         align-items: stretch;
+     }
 
-/* Keep flex only for profile/user icon */
-.nav-link.profile,
-.nav-link.d-flex {
-    display: flex !important;   /* ✅ override for icon links */
-    align-items: center;
-}
-
-/* Hover effect on .nav-item to display underline */
-/* .nav-item:hover > .nav-link::after, */
-.nav-item > .nav-link.active::after { /* Assuming .active class is used for the active state */
-    opacity: 1; /* Make it visible */
-}
-
-/* Additional styles for the link in hover and active states */
-.nav-item > .nav-link:hover,
-.nav-item > .nav-link.active {
-    color: #150365;
-    font-weight: 500;
-    opacity: 1;
-    position: relative; /* Needed to ensure the pseudo-element is positioned correctly */
-}
+     .nav-item > .nav-link {
+         width: 100%;
+     }
+ }

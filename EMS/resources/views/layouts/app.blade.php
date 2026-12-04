@@ -17,17 +17,16 @@
     {{--scripts--}}
     @include('libraries.scripts')
 </head>
-{{-- <body style="background-color: #ffffff">  --}}
-{{-- <body style="background: linear-gradient(to bottom, #BBFFFB 10%, #FFFFFF 19%, #FFFFFF 85%, #B1EBE8 100%);"> --}}
-<!-- <body class="vh-100" style="background-image: url('{{ asset('images/image5.jpeg') }}');">   -->
+<body class="{{ Request::is('login') ? 'auth-page' : 'app-page' }}">
+    {{--page nav bar--}}
+    @include('components.nav')
 
-{{--page nav bar--}}
-@include('components.nav')
-{{--content of page--}}
-@yield('content')
-{{--page footer--}}
-@include('components.footer')
+    <main class="app-main">
+        @yield('content')
+    </main>
 
+    {{--page footer--}}
+    @include('components.footer')
 </body>
 
 </html>

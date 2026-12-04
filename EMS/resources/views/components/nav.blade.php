@@ -4,12 +4,12 @@
         {{-- Logo --}}
         @auth
         <a class="navbar-brand" href="{{ url('admin/dashboard') }}">
-            <img src="{{ asset('uploads/Logo.png') }}" width="215" height="30%"
+            <img src="{{ asset('uploads/Logo_white_words.png') }}" width="215" height="30%"
                 class="d-inline-block align-center" id="nav-image-logo" alt="Logo">
         </a>
         @else
         <span class="navbar-brand">
-            <img src="{{ asset('uploads/Logo.png') }}" width="215" height="30%"
+            <img src="{{ asset('uploads/Logo_white_words.png') }}" width="215" height="30%"
                 class="d-inline-block align-center" id="nav-image-logo" alt="Logo">
         </span>
         @endauth

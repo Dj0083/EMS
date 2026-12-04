@@ -15,5 +15,6 @@
 
 <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
 <link rel="stylesheet" href="{{ asset('css/searchbar.css') }}">
+<link rel="stylesheet" href="{{ asset('css/modern.css') }}">
 
 @stack('css')
